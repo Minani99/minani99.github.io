@@ -1,0 +1,76 @@
+{"Legend": [{
+  "layerName": "ko_coast_dstr_risk_evl_plg_m_cur",
+  "title": "연안재해위험평가(면) 현재",
+  "rules":   [
+        {
+      "name": "1",
+      "title": "1등급 낮　　음",
+      "filter": "[cdri_grd = '1']",
+      "symbolizers": [{"Polygon":       {
+        "stroke": "#004000",
+        "stroke-width": "1",
+        "stroke-opacity": "1",
+        "stroke-linecap": "butt",
+        "stroke-linejoin": "miter",
+        "fill": "#004000",
+        "fill-opacity": "1"
+      }}]
+    },
+        {
+      "name": "2",
+      "title": "2등급 다소낮음",
+      "filter": "[cdri_grd = '2']",
+      "symbolizers": [{"Polygon":       {
+        "stroke": "#00ff00",
+        "stroke-width": "1",
+        "stroke-opacity": "1",
+        "stroke-linecap": "butt",
+        "stroke-linejoin": "miter",
+        "fill": "#00FF00",
+        "fill-opacity": "1"
+      }}]
+    },
+        {
+      "name": "3",
+      "title": "3등급 보　　통",
+      "filter": "[cdri_grd = '3']",
+      "symbolizers": [{"Polygon":       {
+        "stroke": "#ffff00",
+        "stroke-width": "1",
+        "stroke-opacity": "1",
+        "stroke-linecap": "butt",
+        "stroke-linejoin": "miter",
+        "fill": "#FFFF00",
+        "fill-opacity": "1"
+      }}]
+    },
+        {
+      "name": "4",
+      "title": "4등급 다소높음",
+      "filter": "[cdri_grd = '4']",
+      "symbolizers": [{"Polygon":       {
+        "stroke": "#ff8040",
+        "stroke-width": "1",
+        "stroke-opacity": "1",
+        "stroke-linecap": "butt",
+        "stroke-linejoin": "miter",
+        "fill": "#FF8040",
+        "fill-opacity": "1"
+      }}]
+    },
+        {
+      "name": "5",
+      "title": "5등급 높　　음",
+      "filter": "[cdri_grd = '5']",
+      "symbolizers": [{"Polygon":       {
+        "stroke": "#ff0000",
+        "stroke-width": "1",
+        "stroke-opacity": "1",
+        "stroke-linecap": "butt",
+        "stroke-linejoin": "miter",
+        "fill": "#FF0000",
+        "fill-opacity": "1"
+      }}]
+    }
+  ]
+}]}

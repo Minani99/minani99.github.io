@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <script>
+/*
+ * 공개본 시작 스크립트 (빌드가 두 index.html 에 넣는다. 앱보다 먼저 돈다)
+ * - replay/mode.json 을 읽어 시계를 자료 기준 시각(t0)에서 시작해 그대로 흐르게 한다
+ *   (오늘 기준 요청이 저장할 때와 같아지고, 화면 날짜가 저장한 자료와 맞는다)
+ * - 재생(replay)이면 서비스 워커가 이 화면을 맡은 뒤에야 앱을 시작한다 (첫 방문에도 요청이 새지 않게)
+ * - 재생이면 최상위 화면에만 '저장한 자료' 안내 한 줄을 앱 밖에 붙인다
+ * /portal/next/my-climate-risk/ 은 화면 기준 경로, /portal/next/my-climate-risk/assets/index-DfqU_-l6.js 는 앱 진입 모듈 주소 (빌드가 채운다)
+ */
+(function () {
+  var APP = '/portal/next/my-climate-risk/'
+  var ENTRY = '/portal/next/my-climate-risk/assets/index-DfqU_-l6.js'
+  var RealDate = Date
+  var offset = 0
+
+  /* 인자 없는 생성과 Date.now 만 옮긴다 (정해진 날짜를 만드는 코드는 그대로) */
+  function ShiftedDate() {
+    var args = Array.prototype.slice.call(arguments)
+    if (!new.target) return new RealDate(RealDate.now() + offset).toString()
+    if (!args.length) args = [RealDate.now() + offset]
+    return Reflect.construct(RealDate, args, new.target)
+  }
+  ShiftedDate.prototype = RealDate.prototype
+  ShiftedDate.now = function () { return RealDate.now() + offset }
+  ShiftedDate.parse = RealDate.parse
+  ShiftedDate.UTC = RealDate.UTC
+  Object.defineProperty(ShiftedDate, 'name', { value: 'Date' })
+  window.Date = ShiftedDate
+
+  var started = false
+  function start() {
+    if (started) return
+    started = true
+    var s = document.createElement('script')
+    s.type = 'module'
+    s.crossOrigin = ''
+    s.src = ENTRY
+    document.head.appendChild(s)
+  }
+
+  /* 자료 기준 한 줄 (한국 시각) */
+  function notice(t0) {
+    if (window.top !== window) return
+    var k = new RealDate(t0 + 9 * 3600 * 1000)
+    var text = '저장한 자료로 보여 주는 화면입니다 · 자료 기준 ' + k.getUTCFullYear() + '.' + (k.getUTCMonth() + 1) + '.' + k.getUTCDate() + '. ' + k.getUTCHours() + '시'
+    var put = function () {
+      if (document.getElementById('replay-notice')) return
+      var el = document.createElement('div')
+      el.id = 'replay-notice'
+      el.setAttribute('role', 'note')
+      el.textContent = text
+      el.style.cssText = 'position:fixed;left:8px;bottom:8px;z-index:2147483000;max-width:calc(100% - 16px);'
+        + 'padding:3px 9px;border-radius:4px;background:rgba(17,24,39,.72);color:#fff;'
+        + 'font:12px/1.5 sans-serif;pointer-events:none;'
+      document.body.appendChild(el)
+    }
+    if (document.body) put()
+    else document.addEventListener('DOMContentLoaded', put)
+  }
+
+  /* 서비스 워커가 이 화면을 맡을 때까지 기다린다. 오래 걸리면 한 번만 새로 읽는다 */
+  function underWorker(t0, version) {
+    var sw = navigator.serviceWorker
+    var go = function () {
+      notice(t0)
+      start()
+    }
+    // 자료가 바뀌면 판(version)이 바뀌어 서비스 워커도 새로 받는다
+    sw.register(APP + 'sw.js' + (version ? '?v=' + encodeURIComponent(version) : ''), { scope: APP }).then(function () {
+      if (sw.controller) return go()
+      var done = false
+      sw.addEventListener('controllerchange', function () {
+        if (done) return
+        done = true
+        go()
+      })
+      setTimeout(function () {
+        if (done || sw.controller) return
+        done = true
+        var key = 'replay-reload'
+        if (!sessionStorage.getItem(key)) {
+          sessionStorage.setItem(key, '1')
+          location.reload()
+        }
+      }, 8000)
+    }, unsupported)
+  }
+
+  /* 서비스 워커를 쓸 수 없으면 저장한 자료를 볼 수 없다 (앱을 시작하지 않는다) */
+  function unsupported() {
+    var put = function () {
+      var msg = document.createElement('p')
+      msg.textContent = '이 브라우저에서는 저장한 자료를 불러올 수 없습니다. 최신 Chrome·Edge·Firefox·Safari 에서 열어 주세요.'
+      msg.style.cssText = 'margin:40px;font:16px sans-serif'
+      document.body.appendChild(msg)
+    }
+    if (document.body) put()
+    else document.addEventListener('DOMContentLoaded', put)
+  }
+
+  fetch(APP + 'replay/mode.json', { cache: 'no-store' })
+    .then(function (r) { return r.ok ? r.json() : null })
+    .catch(function () { return null })
+    .then(function (m) {
+      var t0 = m && isFinite(m.t0) ? Number(m.t0) : NaN
+      if (isFinite(t0)) offset = t0 - RealDate.now()
+      if (!m || m.mode !== 'replay') return start()
+      if (!('serviceWorker' in navigator)) return unsupported()
+      underWorker(t0, m.v)
+    })
+})()
+</script>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>기후위기적응정보통합플랫폼</title>
+    <!-- 새로고침 시 CSS 깜빡임(FOUC) 방지를 위해 최소 CSS는 직접 링크-->
+<!--    <link rel="stylesheet" href="/css/main.css" />-->
+<!--    <link rel="stylesheet" href="/css/common.css" />-->
+<!--    <link rel="stylesheet" href="/css/reset.css" />-->
+    <link rel="stylesheet" crossorigin href="/portal/next/my-climate-risk/assets/index-Ca-LTwmH.css">
+  </head>
+  <body>
+    <div id="app" class="invisible"></div>
+ 
+  </body> 
+</html>

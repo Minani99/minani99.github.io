@@ -1,0 +1,60 @@
+{"Legend": [{
+  "layerName": "historical_heavy_rain_days_annual",
+  "title": "연별 호우일수",
+  "rules": [{"symbolizers": [{"Raster":   {
+    "colormap":     {
+      "entries":       [
+                {
+          "label": "0",
+          "quantity": "0",
+          "color": "#FFFFFF",
+          "opacity": "0.0"
+        },
+                {
+          "label": "800mm",
+          "quantity": "800",
+          "color": "#DEEBF7",
+          "opacity": "1.0"
+        },
+                {
+          "label": "1000mm",
+          "quantity": "1000",
+          "color": "#9ECAE1",
+          "opacity": "1.0"
+        },
+                {
+          "label": "1200mm",
+          "quantity": "1200",
+          "color": "#4292C6",
+          "opacity": "1.0"
+        },
+                {
+          "label": "1500mm",
+          "quantity": "1500",
+          "color": "#2171B5",
+          "opacity": "1.0"
+        },
+                {
+          "label": "2000mm",
+          "quantity": "2000",
+          "color": "#FFA500",
+          "opacity": "1.0"
+        },
+                {
+          "label": "3000mm",
+          "quantity": "3000",
+          "color": "#FF0000",
+          "opacity": "1.0"
+        },
+                {
+          "label": "5000mm+",
+          "quantity": "5000",
+          "color": "#8B0000",
+          "opacity": "1.0"
+        }
+      ],
+      "type": "ramp"
+    },
+    "opacity": "0.7"
+  }}]}]
+}]}

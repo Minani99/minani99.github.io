@@ -1,0 +1,48 @@
+{"Legend": [{
+  "layerName": "projected_precipitation_ssp126",
+  "title": "미래 강수량 SSP1-2.6 (5앙상블 평균, 2021-2100)",
+  "rules": [{"symbolizers": [{"Raster":   {
+    "colormap":     {
+      "entries":       [
+                {
+          "label": "NoData",
+          "quantity": "-99",
+          "color": "#FFFFFF",
+          "opacity": "0.0"
+        },
+                {
+          "label": "739mm",
+          "quantity": "739",
+          "color": "#D4EAF7",
+          "opacity": "1.0"
+        },
+                {
+          "label": "1,200mm",
+          "quantity": "1200",
+          "color": "#6BAED6",
+          "opacity": "1.0"
+        },
+                {
+          "label": "1,800mm",
+          "quantity": "1800",
+          "color": "#FEE08B",
+          "opacity": "1.0"
+        },
+                {
+          "label": "3,000mm",
+          "quantity": "3000",
+          "color": "#F46D43",
+          "opacity": "1.0"
+        },
+                {
+          "label": "5,750mm",
+          "quantity": "5750",
+          "color": "#A50026",
+          "opacity": "1.0"
+        }
+      ],
+      "type": "ramp"
+    },
+    "opacity": "0.7"
+  }}]}]
+}]}

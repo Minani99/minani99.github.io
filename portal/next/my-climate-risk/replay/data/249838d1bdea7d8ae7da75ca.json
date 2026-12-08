@@ -1,0 +1,1 @@
+{"transactionId":"afc41c9d-d8e2-498c-9eec-0a6e496a2875","responseTime":20261208083035154,"code":500,"message":"INTERNAL SERVER ERROR","rows":0,"data":"Request processing failed: org.springframework.transaction.CannotCreateTransactionException: Could not open JPA EntityManager for transaction"}

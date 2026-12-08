@@ -1,0 +1,78 @@
+{"Legend": [{
+  "layerName": "monthly_historical_sea_level_rise",
+  "title": "과거 해수면 (월별, 1985-2014)",
+  "rules": [{"symbolizers": [{"Raster":   {
+    "colormap":     {
+      "entries":       [
+                {
+          "label": "NoData",
+          "quantity": "-9999",
+          "color": "#FFFFFF",
+          "opacity": "0.0"
+        },
+                {
+          "label": "≤ -1.0 m",
+          "quantity": "-1.0",
+          "color": "#08519C",
+          "opacity": "1.0"
+        },
+                {
+          "label": "-0.75 m",
+          "quantity": "-0.75",
+          "color": "#3182BD",
+          "opacity": "1.0"
+        },
+                {
+          "label": "-0.5 m",
+          "quantity": "-0.5",
+          "color": "#6BAED6",
+          "opacity": "1.0"
+        },
+                {
+          "label": "-0.25 m",
+          "quantity": "-0.25",
+          "color": "#BDD7E7",
+          "opacity": "1.0"
+        },
+                {
+          "label": "0.0 m (기준)",
+          "quantity": "0.0",
+          "color": "#FFFFCC",
+          "opacity": "1.0"
+        },
+                {
+          "label": "0.25 m",
+          "quantity": "0.25",
+          "color": "#FED976",
+          "opacity": "1.0"
+        },
+                {
+          "label": "0.5 m",
+          "quantity": "0.5",
+          "color": "#FEB24C",
+          "opacity": "1.0"
+        },
+                {
+          "label": "0.75 m",
+          "quantity": "0.75",
+          "color": "#FD8D3C",
+          "opacity": "1.0"
+        },
+                {
+          "label": "1.0 m",
+          "quantity": "1.0",
+          "color": "#E31A1C",
+          "opacity": "1.0"
+        },
+                {
+          "label": "≥ 1.5 m",
+          "quantity": "1.5",
+          "color": "#800026",
+          "opacity": "1.0"
+        }
+      ],
+      "type": "ramp"
+    },
+    "opacity": "0.8"
+  }}]}]
+}]}

@@ -1,0 +1,48 @@
+{"Legend": [{
+  "layerName": "projected_heavy_rain_days_ssp585",
+  "title": "미래 호우일수 SSP5-8.5 (5앙상블 평균, 2021-2100)",
+  "rules": [{"symbolizers": [{"Raster":   {
+    "colormap":     {
+      "entries":       [
+                {
+          "label": "NoData",
+          "quantity": "-99",
+          "color": "#FFFFFF",
+          "opacity": "0.0"
+        },
+                {
+          "label": "1일",
+          "quantity": "1",
+          "color": "#D4EAF7",
+          "opacity": "1.0"
+        },
+                {
+          "label": "3일",
+          "quantity": "3",
+          "color": "#6BAED6",
+          "opacity": "1.0"
+        },
+                {
+          "label": "6일",
+          "quantity": "6",
+          "color": "#FEE08B",
+          "opacity": "1.0"
+        },
+                {
+          "label": "12일",
+          "quantity": "12",
+          "color": "#F46D43",
+          "opacity": "1.0"
+        },
+                {
+          "label": "20일",
+          "quantity": "20",
+          "color": "#A50026",
+          "opacity": "1.0"
+        }
+      ],
+      "type": "ramp"
+    },
+    "opacity": "0.7"
+  }}]}]
+}]}
