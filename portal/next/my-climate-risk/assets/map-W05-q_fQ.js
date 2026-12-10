@@ -1,1 +1,0 @@
-import{c as r,P as t}from"./index-D_b25uJR.js";import m from"./LocalClimateRisk-BAlMatvM.js";import{b as o}from"./route-block-B_A1xBdJ.js";import"./Tile-Bl_jekgd.js";import"./index-C2ZVDCsT.js";import"./_commonjsHelpers-Cpj98o6Y.js";const p={__name:"map",setup(c){return(a,e)=>(r(),t(m))}};typeof o=="function"&&o(p);export{p as default};
